@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusFlow OS Ultimate</title>
+
+<style>
+
+/* ================= BASE ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#05060a;
+color:white;
+overflow-x:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#000);
+background-size:400% 400%;
+animation:bg 10s infinite;
+z-index:-3;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.circle{
+position:absolute;
+width:300px;
+height:300px;
+filter:blur(120px);
+opacity:.5;
+}
+
+.c1{background:cyan;top:-120px;left:-120px;}
+.c2{background:magenta;bottom:-120px;right:-120px;}
+
+/* ================= HEADER ================= */
+.header{
+text-align:center;
+padding:25px;
+}
+
+.logo{
+font-size:42px;
+font-weight:bold;
+background:linear-gradient(90deg,cyan,magenta);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 20px cyan;
+}
+
+.sub{
+color:#aaa;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+/* ================= CARDS ================= */
+.card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:18px;
+padding:20px;
+margin:20px 0;
+backdrop-filter:blur(15px);
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.01);
+}
+
+/* ================= TIMER ================= */
+#timer{
+font-size:55px;
+color:cyan;
+text-shadow:0 0 20px cyan;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+margin:5px;
+}
+
+.start{background:cyan;}
+.reset{background:magenta;color:white;}
+.add{background:linear-gradient(90deg,cyan,magenta);}
+
+/* ================= INPUT ================= */
+input,select{
+padding:10px;
+border:none;
+border-radius:10px;
+width:60%;
+margin:5px;
+}
+
+/* ================= TASK ================= */
+ul{list-style:none;}
+li{
+background:rgba(255,255,255,0.07);
+margin:8px;
+padding:10px;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:.3s;
+}
+
+li.done{
+text-decoration:line-through;
+opacity:0.5;
+}
+
+.badge{
+padding:3px 8px;
+border-radius:8px;
+font-size:12px;
+margin-left:5px;
+}
+
+.high{color:red;}
+.medium{color:orange;}
+.low{color:lime;}
+
+.tick{
+cursor:pointer;
+color:lime;
+font-size:18px;
+}
+
+/* ================= PROGRESS BAR ================= */
+.bar{
+height:10px;
+background:#222;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.fill{
+height:10px;
+background:linear-gradient(90deg,cyan,magenta);
+width:0%;
+transition:.3s;
+}
+
+/* ================= FOOTER ================= */
+.footer{
+text-align:center;
+margin:30px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+
+<!-- HEADER -->
+<div class="header">
+<div class="logo">⚡ FocusFlow OS</div>
+<div class="sub">Your all-in-one productivity system</div>
+</div>
+
+<div class="container">
+
+<!-- XP -->
+<div class="card">
+<h3>🔥 Productivity Level System</h3>
+<p>XP: 720 / 1000</p>
+</div>
+
+<!-- TIMER -->
+<div class="card">
+<h2>⏳ Pomodoro Timer</h2>
+<div id="timer">25:00</div>
+<button class="start" onclick="start()">Start</button>
+<button class="reset" onclick="reset()">Reset</button>
+</div>
+
+<!-- TASKS -->
+<div class="card">
+<h2>✅ Smart Task System</h2>
+
+<input id="taskInput" placeholder="Add task...">
+
+<select id="priority">
+<option value="high">High</option>
+<option value="medium">Medium</option>
+<option value="low">Low</option>
+</select>
+
+<button class="add" onclick="add()">Add</button>
+
+<ul id="list"></ul>
+</div>
+
+<!-- DAILY -->
+<div class="card">
+<h2>📅 Daily Goals</h2>
+<input id="dailyInput" placeholder="Add daily goal">
+<button class="add" onclick="addDaily()">Add</button>
+<ul id="dailyList"></ul>
+<div class="bar"><div id="dailyBar" class="fill"></div></div>
+</div>
+
+<!-- WEEKLY -->
+<div class="card">
+<h2>📆 Weekly Goals</h2>
+<input id="weeklyInput" placeholder="Add weekly goal">
+<button class="add" onclick="addWeekly()">Add</button>
+<ul id="weeklyList"></ul>
+<div class="bar"><div id="weeklyBar" class="fill"></div></div>
+</div>
+
+<!-- MONTHLY -->
+<div class="card">
+<h2>🗓 Monthly Goals</h2>
+<input id="monthlyInput" placeholder="Add monthly goal">
+<button class="add" onclick="addMonthly()">Add</button>
+<ul id="monthlyList"></ul>
+<div class="bar"><div id="monthlyBar" class="fill"></div></div>
+</div>
+
+<div class="footer">
+Created by Vaishnavi Gupta💜
+</div>
+
+</div>
+
+<script>
+
+/* ================= TIMER ================= */
+let time=1500;
+let run=false;
+let t;
+
+function update(){
+let m=Math.floor(time/60);
+let s=time%60;
+document.getElementById("timer").innerText=
+`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function start(){
+if(run)return;
+run=true;
+
+t=setInterval(()=>{
+if(time>0){
+time--;
+update();
+}else{
+alert("🔥 Focus Complete!");
+run=false;
+clearInterval(t);
+}
+},1000);
+}
+
+function reset(){
+clearInterval(t);
+time=1500;
+run=false;
+update();
+}
+
+/* ================= TASKS ================= */
+let tasks=[];
+
+function add(){
+let v=document.getElementById("taskInput").value;
+let p=document.getElementById("priority").value;
+
+if(!v)return;
+
+tasks.push({text:v,done:false,priority:p});
+renderTasks();
+}
+
+function renderTasks(){
+
+// priority sort (HIGH FIRST)
+tasks.sort((a,b)=>{
+let order={high:1,medium:2,low:3};
+return order[a.priority]-order[b.priority];
+});
+
+let list=document.getElementById("list");
+list.innerHTML="";
+
+tasks.forEach((t,i)=>{
+list.innerHTML+=`
+<li class="${t.done?'done':''}">
+<span onclick="toggleTask(${i})">${t.text}</span>
+<span class="badge ${t.priority}">${t.priority}</span>
+<span class="tick" onclick="toggleTask(${i})">✔</span>
+</li>
+`;
+});
+}
+
+function toggleTask(i){
+tasks[i].done=!tasks[i].done;
+renderTasks();
+renderAll();
+}
+
+/* ================= TRACKERS ================= */
+let daily=[],weekly=[],monthly=[];
+
+function addDaily(){
+let v=document.getElementById("dailyInput").value;
+if(!v)return;
+daily.push({text:v,done:false});
+renderAll();
+}
+
+function addWeekly(){
+let v=document.getElementById("weeklyInput").value;
+if(!v)return;
+weekly.push({text:v,done:false});
+renderAll();
+}
+
+function addMonthly(){
+let v=document.getElementById("monthlyInput").value;
+if(!v)return;
+monthly.push({text:v,done:false});
+renderAll();
+}
+
+/* ================= RENDER ALL ================= */
+function renderAll(){
+
+// DAILY
+document.getElementById("dailyList").innerHTML=
+daily.map((d,i)=>`
+<li onclick="toggleDaily(${i})">${d.text}</li>
+`).join("");
+
+let dDone=daily.filter(x=>x.done).length;
+document.getElementById("dailyBar").style.width=
+(daily.length? (dDone/daily.length)*100:0)+"%";
+
+// WEEKLY
+document.getElementById("weeklyList").innerHTML=
+weekly.map((d,i)=>`
+<li onclick="toggleWeekly(${i})">${d.text}</li>
+`).join("");
+
+let wDone=weekly.filter(x=>x.done).length;
+document.getElementById("weeklyBar").style.width=
+(weekly.length? (wDone/weekly.length)*100:0)+"%";
+
+// MONTHLY
+document.getElementById("monthlyList").innerHTML=
+monthly.map((d,i)=>`
+<li onclick="toggleMonthly(${i})">${d.text}</li>
+`).join("");
+
+let mDone=monthly.filter(x=>x.done).length;
+document.getElementById("monthlyBar").style.width=
+(monthly.length? (mDone/monthly.length)*100:0)+"%";
+
+renderTasks();
+}
+
+function toggleDaily(i){daily[i].done=!daily[i].done;renderAll();}
+function toggleWeekly(i){weekly[i].done=!weekly[i].done;renderAll();}
+function toggleMonthly(i){monthly[i].done=!monthly[i].done;renderAll();}
+
+update();
+renderAll();
+
+</script>
+
+</body>
+</html>
